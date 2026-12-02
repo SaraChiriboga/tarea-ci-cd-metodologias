@@ -180,6 +180,21 @@ flowchart LR
 
 ---
 
+## 🌐 Acceso al Despliegue (Producción en AWS EC2)
+
+La API se encuentra desplegada en una instancia Ubuntu de **AWS EC2** en el puerto **`8080`** bajo el servicio `systemd` `todo-list-api` (`/home/ubuntu/to-do-list-api/app.jar`):
+
+| Recurso | Enlace | Uso |
+| :--- | :--- | :--- |
+| **Swagger UI (OpenAPI 3)** | `http://3.142.254.22:8080/swagger-ui.html` | Interfaz interactiva para probar todos los endpoints CRUD desde el navegador |
+| **API REST Base** | `http://3.142.254.22:8080/api/tasks` | Consumo directo de los endpoints `GET`, `POST`, `PUT` y `DELETE` |
+| **Health Check (Actuator)** | `http://3.142.254.22:8080/actuator/health` | Verificación de estado del servicio (`{"status":"UP"}`) |
+| **Pipelines CI/CD (GitLab)** | https://gitlab.com/SaraChiriboga/tarea-ci-cd-metodologias/-/pipelines | Historial de ejecuciones de las 6 etapas, reportes JUnit y artefactos JaCoCo/JAR |
+
+* **Pruebas en Postman:** Importar el archivo `postman-todolist.json` incluido en la raíz del repositorio y actualizar la variable `baseUrl` a `http://3.142.254.22:8080`.
+
+---
+
 ## 🚀 Cómo Ejecutar y Probar Localmente
 
 ### 1. Clonar el repositorio
