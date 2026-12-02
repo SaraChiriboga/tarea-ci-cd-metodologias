@@ -58,7 +58,7 @@ deploy_job:
     - mkdir -p ~/.ssh && chmod 700 ~/.ssh
     - cp "$AWS_KEY" ~/.ssh/id_rsa
     - chmod 400 ~/.ssh/id_rsa
-    - ssh-keyscan -T 10 -H "$EC2_HOST" >> ~/.ssh/known_hosts || echo "WARN: ssh-keyscan no obtuvo respuesta (verificar si EC2 está encendida y puerto 22 abierto)"
+    - 'ssh-keyscan -T 10 -H "$EC2_HOST" >> ~/.ssh/known_hosts || echo "AVISO - ssh-keyscan sin respuesta (revisar EC2 encendida y puerto 22 abierto)"'
     - mv build/libs/*.jar app.jar
     - scp -o StrictHostKeyChecking=accept-new -o ConnectTimeout=15 -i ~/.ssh/id_rsa app.jar "$EC2_USER@$EC2_HOST:/home/ubuntu/to-do-list-api/"
     - ssh -o StrictHostKeyChecking=accept-new -o ConnectTimeout=15 -i ~/.ssh/id_rsa "$EC2_USER@$EC2_HOST" "sudo systemctl restart todo-list-api"
